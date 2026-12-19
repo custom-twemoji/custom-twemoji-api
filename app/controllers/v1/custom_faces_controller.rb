@@ -180,7 +180,7 @@ class CustomFacesController < Sinatra::Base
     if renderer == 'canvg'
       puts 'adding Content-Security-Policy'
       headers['Content-Security-Policy'] =
-        "script-src 'nonce-#{nonce}'; frame-ancestors customtwemoji.com"
+        "script-src 'nonce-#{nonce}'; frame-ancestors customtwemoji.blakegearin.com"
     end
 
     if @output == 'json'

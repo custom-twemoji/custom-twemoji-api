@@ -21,7 +21,7 @@ class ApplicationController < Sinatra::Base
   end
 
   get '/', '/v1', '/v1/' do
-    redirect 'https://customtwemoji.com'
+    redirect 'https://customtwemoji.blakegearin.com'
   end
 
   not_found do
