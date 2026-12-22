@@ -100,28 +100,9 @@ class EmojisController < Sinatra::Base
   def process_valid_request(layers_emoji)
     resource = get_resource_in_file_format(layers_emoji)
 
-    case @output
-    when 'json'
-      json(resource)
-    when 'image', 'download'
-      resource
-    else
-      message = "Output not supported: #{@output} | Valid file formats: json, image, download"
-      error 405, { error: message }.to_json
-    end
-  end
+    return resource if %w[image download].include?(@output)
 
-  def symbolize_params
-    params.to_h do |(k, v)|
-      [k.to_sym, v]
-    end
-  end
-
-  def validate_params(params)
-    params.slice(*VALID_PARAMS)
-
-    # Add time parameter to track request
-    params[:time] = Time.now.getutc.to_i
+    json(resource)
   end
 
   def set_content_disposition(resource, file_extension)

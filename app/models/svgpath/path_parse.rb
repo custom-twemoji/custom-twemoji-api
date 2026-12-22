@@ -290,7 +290,7 @@ def scanSegment(state)
 
   state.data = []
 
-  unless need_params
+  if need_params.zero?
     # Z
     finalizeSegment(state)
     return

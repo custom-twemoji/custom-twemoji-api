@@ -136,15 +136,9 @@ class CustomFacesController < Sinatra::Base
   def process_valid_request(face, url = nil)
     resource = get_resource_in_file_format(face)
 
-    case @output
-    when 'json'
-      url.nil? ? json(resource, face.description) : json(resource, face.description, url)
-    when 'image', 'download'
-      resource
-    else
-      message = "Output not supported: #{@output} | Valid file formats: json, image, download"
-      error 405, { error: message }.to_json
-    end
+    return resource if %w[image download].include?(@output)
+
+    url.nil? ? json(resource, face.description) : json(resource, face.description, url)
   end
 
   def validate_params(params, valid_params = VALID_PARAMS)
